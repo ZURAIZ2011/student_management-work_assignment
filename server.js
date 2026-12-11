@@ -1,7 +1,7 @@
 import express from "express"             // getting express packages in this file
 const app = express()                       // variable to store express.js
 const port = 3000                  // port number  : on which port server is nrunning
-app.use(express.json())           // data send by backend can be understand easily
+app.use(express.json());       // error catched
 
 
 
@@ -37,7 +37,7 @@ let students = [
 // new data is being added in last of array
 
 app.post('/createstudent', (req, res) => {
-    students.push(req.body)
+    students.push(req.body)                               //error catched     
     res.json(students)
 })
 
@@ -48,7 +48,7 @@ app.post('/createstudent', (req, res) => {
 
 // get method : use to get data
 
-app.get ("/students" , (req , res) => {
+app.get ("/students" , ( req , res) => {                  //error catched
      res.json(students)
 })
 
@@ -58,9 +58,9 @@ app.get ("/students" , (req , res) => {
 app.get ("/students/:id" , (req , res) => {
   let params_id = Number(req.params.id) 
   let std = students.find(function(s){
-    return s.id === params_id
+    return s.id === params_id                                     //error catched
   })
-  res.json(std)
+  res.json(students)
 })
 
 
@@ -77,7 +77,7 @@ if( std){
   std.name = req.body.name
   std.age = req.body.age
   std.course = req.body.course
-  res.json(students)
+  res.json(students)                 //error catched
 } else{
  res.send("student not found")
 }
@@ -91,12 +91,15 @@ if( std){
 
 app.delete ("/deleteStudent/:id" , (req , res) => {
      let params_id = Number(req.params.id) 
-     let std = students.filter(function (s){
+    students = students.filter(function (s){                     //error catched
          return s.id !== params_id
      })
        
-     res.json(std)
+     res.json(students)
 })
+
+
+
 
 
 
