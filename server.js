@@ -1,4 +1,4 @@
-import express from "express"             // getting express packages in this file
+import express from "express"        // getting express packages in this file
 const app = express()                       // variable to store express.js
 const port = 3000                  // port number  : on which port server is nrunning
 app.use(express.json());       // error catched
